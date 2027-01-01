@@ -36,3 +36,7 @@ On either error, `lines` may still hold `$` sentences that completed earlier in 
 ## Out of scope
 
 Serial I/O, checksum verification, field parsing, AIS lifting, fact emission, and query answering. Those jobs belong to the caller or to `nmea-lift`.
+
+## Does not prove
+
+A framed sentence is not a checksum proof. A complete `$` line does not prove that the checksum matches, that the talker is the intended device, or that a later query used the units correctly.
