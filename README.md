@@ -1,5 +1,7 @@
 # nmea-lines
 
+[Source](https://github.com/SuperInstance/nmea-lines) · [API docs](https://docs.rs/nmea-lines) · [crates.io](https://crates.io/crates/nmea-lines)
+
 `nmea-lines` turns successive byte chunks into candidate NMEA 0183 sentences. The crate holds a buffer across calls. A chunk may be empty, a partial sentence, or several sentences. A yielded line starts with `$`. The stream line ends at `\n`. A trailing `\r` is stripped. The yielded string does not include the terminator.
 
 This is a framer. It does not open a serial port, set a baud rate, or reconnect. It does not check a checksum, parse fields, assign a `nmeaN` id, or emit facts. A framed sentence is not a checksum proof.
@@ -65,6 +67,13 @@ The battle tests split one DPT sentence across three chunks, take two sentences 
 3. On `FrameError`, record the error. The buffer is already clear. Do not yield the partial bytes.
 4. Count `!` lines as skipped AIS. Do not feed them to `nmea-lift` as `$` sentences.
 5. Read [docs/guide.md](docs/guide.md) for the framing rules and [docs/agents.md](docs/agents.md) for the call contract.
+
+## Related crates
+
+- [`byte-source`](https://crates.io/crates/byte-source): reads the chunks this crate frames
+- [`nmea-lift`](https://crates.io/crates/nmea-lift): checks a framed sentence: GGA, DPT, DBT, RMC
+- [`nmea-course`](https://crates.io/crates/nmea-course): the same for VTG, HDT, GLL
+- [`nmea-mwv`](https://crates.io/crates/nmea-mwv): the same for MWV wind
 
 ## License
 
